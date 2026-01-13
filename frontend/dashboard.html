@@ -1,0 +1,109 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Medical Bill Management Dashboard</title>
+  <link rel="stylesheet" href="dashboard.css" />
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.2/css/all.min.css" />
+</head>
+<body>
+  <div class="dashboard-container">
+    <!-- Upload Section -->
+    <section class="card upload-section">
+      <h2><i class="fa-solid fa-file-arrow-up"></i> Upload Paper Bills</h2>
+      <div class="upload-area" id="upload-area">
+        <i class="fa-solid fa-cloud-arrow-up upload-icon"></i>
+        <p><span class="upload-text">Drag and drop your bills here or</span> <button class="btn primary" id="browse-btn">Browse Files</button></p>
+        <div class="upload-info">
+          <span><i class="fa-regular fa-file-image"></i> JPG, JPEG, PNG</span> &middot; <span><i class="fa-solid fa-maximize"></i> Max 10MB/file</span>
+        </div>
+        <input type="file" id="file-input" accept=".jpg,.jpeg,.png" multiple style="display:none;" />
+      </div>
+    </section>
+
+    <!-- Bill Summary Section -->
+    <section class="card summary-section">
+      <h2><i class="fa-solid fa-chart-pie"></i> Bill Summary</h2>
+      <div class="summary-stats">
+        <div class="stat">
+          <div class="stat-label"><i class="fa-solid fa-money-bill-wave"></i> Total Pending</div>
+          <div class="stat-value">$2055.00</div>
+        </div>
+        <div class="stat">
+          <div class="stat-label"><i class="fa-solid fa-calendar-days"></i> Upcoming Bills</div>
+          <div class="stat-value">4</div>
+        </div>
+      </div>
+    </section>
+
+    <!-- All Bills Section -->
+    <section class="card bills-section">
+      <h2><i class="fa-solid fa-list"></i> All Bills</h2>
+      <ul class="bills-list">
+        <li class="bill-item">
+          <div class="bill-main">
+            <div class="bill-info">
+              <span class="provider"><i class="fa-solid fa-hospital"></i> City Medical Center</span>
+              <span class="badge pending"><i class="fa-solid fa-hourglass-half"></i> Pending</span>
+              <div class="desc"><i class="fa-solid fa-notes-medical"></i> Annual physical examination</div>
+              <div class="due"><i class="fa-solid fa-calendar-days"></i> Due: 2026-01-15</div>
+            </div>
+            <div class="bill-amount">$500.00</div>
+          </div>
+          <div class="bill-actions">
+            <button class="btn secondary"><i class="fa-solid fa-calendar-plus"></i> Schedule</button>
+            <button class="btn primary"><i class="fa-solid fa-credit-card"></i> Pay Now</button>
+          </div>
+        </li>
+        <li class="bill-item">
+          <div class="bill-main">
+            <div class="bill-info">
+              <span class="provider"><i class="fa-solid fa-flask"></i> Green Valley Labs</span>
+              <span class="badge overdue"><i class="fa-solid fa-circle-exclamation"></i> Overdue</span>
+              <div class="desc"><i class="fa-solid fa-vial"></i> Blood test</div>
+              <div class="due"><i class="fa-solid fa-calendar-days"></i> Due: 2025-12-30</div>
+            </div>
+            <div class="bill-amount">$250.00</div>
+          </div>
+          <div class="bill-actions">
+            <button class="btn secondary"><i class="fa-solid fa-calendar-plus"></i> Schedule</button>
+            <button class="btn primary"><i class="fa-solid fa-credit-card"></i> Pay Now</button>
+          </div>
+        </li>
+        <li class="bill-item">
+          <div class="bill-main">
+            <div class="bill-info">
+              <span class="provider"><i class="fa-solid fa-tooth"></i> Sunrise Dental</span>
+              <span class="badge scheduled"><i class="fa-solid fa-calendar-check"></i> Scheduled</span>
+              <div class="desc"><i class="fa-solid fa-tooth"></i> Dental cleaning</div>
+              <div class="due"><i class="fa-solid fa-calendar-days"></i> Due: 2026-02-10</div>
+            </div>
+            <div class="bill-amount">$180.00</div>
+          </div>
+          <div class="bill-actions">
+            <button class="btn secondary"><i class="fa-solid fa-calendar-plus"></i> Schedule</button>
+            <button class="btn primary"><i class="fa-solid fa-credit-card"></i> Pay Now</button>
+          </div>
+        </li>
+        <li class="bill-item">
+          <div class="bill-main">
+            <div class="bill-info">
+              <span class="provider"><i class="fa-solid fa-pills"></i> Wellness Pharmacy</span>
+              <span class="badge paid"><i class="fa-solid fa-circle-check"></i> Paid</span>
+              <div class="desc"><i class="fa-solid fa-pills"></i> Prescription medication</div>
+              <div class="due"><i class="fa-solid fa-calendar-days"></i> Due: 2025-12-01</div>
+            </div>
+            <div class="bill-amount">$1125.00</div>
+          </div>
+          <div class="bill-actions">
+            <button class="btn secondary" disabled><i class="fa-solid fa-calendar-plus"></i> Schedule</button>
+            <button class="btn primary" disabled><i class="fa-solid fa-credit-card"></i> Pay Now</button>
+          </div>
+        </li>
+      </ul>
+    </section>
+  </div>
+  <script src="dashboard.js"></script>
+</body>
+</html>
