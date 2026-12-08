@@ -1,57 +1,44 @@
+# Medical Bill Management Dashboard
 
-# Bills Assistant – Starter (Option A)
+An open-source app to bring paper medical bills into one place: upload bills, track amounts and due dates, and see what's pending, overdue, scheduled, or paid.
 
-A starter project for a bills management app (Next.js + Node.js + PostgreSQL + Azure Form Recognizer + Azure Blob Storage) designed for GitHub Codespaces.
+**Status:** Work in progress. Bill upload, storage, and the dashboard work today. AI bill reading (Azure AI Document Intelligence) and the AI assistant are in progress.
 
-## Quick Start (Codespaces)
-1. **Upload this repo** to GitHub and click **Code → Create codespace on main**.
-2. Open a terminal in Codespaces and run:
+## Features
+- Drag-and-drop upload of paper bills (PDF, JPG, PNG, up to 10 MB each)
+- Recent uploads list
+- Bill summary and bill list with status: Pending, Overdue, Scheduled, Paid
+- AI assistant panel (total due, next due date, overdue bills, suggested payment plan) – in progress
 
-   ```bash
-   export DATABASE_URL="postgresql://appuser:appsecret@localhost:5432/billsdb"
-   docker compose -f scripts/docker-compose.yml up -d
-   bash scripts/migrate.sh
-   ```
+## Tech stack
+- **Frontend:** Next.js, React, TypeScript
+- **API:** Fastify (Node.js, TypeScript)
+- **Database:** PostgreSQL
+- **Planned:** Azure AI Document Intelligence (Form Recognizer), Azure Blob Storage
 
-3. Start the API (single script bootstrap):
+## Quick start
+Works in GitHub Codespaces or any machine with Node.js and Docker.
 
+1. Start the database and API:
    ```bash
    cd server
    npm install
-   npm run dev:local   # spins up Postgres, runs migrations, then starts Fastify
+   npm run dev:local   # starts Postgres, runs migrations, starts the API
    ```
-
-   If you already have the database stack running, you can still use `npm run dev` for a faster restart.
-
-4. Start the frontend:
-
+2. In a second terminal, start the frontend:
    ```bash
-   cd ../frontend
+   cd frontend
    npm install
    npm run dev
    ```
+3. Open **http://localhost:3000** for the app (the API runs on port 3001).
 
-5. Open the **Ports** tab and click port **3000** for the UI (Next.js) and **3001** for the API (Fastify).
+### Settings
+- `DATABASE_URL` – Postgres connection string (local default: `postgresql://appuser:appsecret@localhost:5432/billsdb`)
+- `UPLOAD_DIR` – where uploaded files are saved (default: `server/uploads`)
 
-## Environment Variables
-Copy `.env.example` to `.env` and fill values when you connect Azure services.
-
-## Structure
-```
-.devcontainer/           Codespaces environment
-scripts/                 Postgres docker-compose & migration
-server/                  Fastify API (TypeScript)
-frontend/                Next.js (TypeScript)
-.github/workflows/ci.yml CI pipeline (build/test)
-SECURITY.md              Org policy links & checklist
-```
-
-## Notes
-- Upload API is a stub; wire up Azure Blob + Form Recognizer with keys from Key Vault.
-- Uploads are saved under `server/uploads` by default (set `UPLOAD_DIR` to change the local target).
-- The frontend now shows a “Recent Uploads” panel that lists saved files (data served from `/api/attachments`).
-- Replace temporary JWT auth with Microsoft Entra ID for production.
-- Keep attachments private; never log bill contents.
+## Privacy
+Bills contain health and financial information. Attachments are kept private and bill contents are never logged. Please use made-up sample data when testing.
 
 ## License
 MIT
